@@ -1,0 +1,16 @@
+repositories processed: 218
+human PR rows: 661 | repositories with at least one: 151
+flagged as possibly AI-generated: 183
+not flagged: 478
+merge rate (not flagged): 0.845
+
+size (not flagged):
+       additions  deletions  changed_files  commits
+count      478.0      478.0          478.0    478.0
+mean      2791.1      997.7           32.2      6.0
+std      19135.1     4728.7          167.7     14.0
+min          0.0        0.0            0.0      0.0
+25%         47.2       28.0            3.0      1.0
+50%        186.5      123.5            8.0      2.0
+75%        656.2      439.8           21.0      5.0
+max     296958.0    84545.0         3036.0    196.0

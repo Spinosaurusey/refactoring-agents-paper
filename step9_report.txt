@@ -1,0 +1,34 @@
+PRs in the sample: 287 | measured: 230
+
+status counts:
+status
+ok                 230
+no_source_files     45
+head_missing         9
+no_base              2
+unreadable           1
+
+Change per PR (after - before) in the modified files; median [Q1, Q3]; Wilcoxon p vs 0:
+                                 metric   n  median      q1     q3  pct_decreased  pct_increased  wilcoxon_p
+                   lines of code (NLOC) 230     4.0 -17.750 46.500           37.0           56.1      0.0211
+                    number of functions 230     0.0   0.000  3.000           21.7           43.5      0.0054
+mean cyclomatic complexity per function 225     0.0  -0.095  0.043           43.1           36.9      0.0799
+            mean function length (NLOC) 225     0.0  -0.415  0.316           46.7           40.9      0.2729
+                functions with CCN > 10 230     0.0   0.000  0.000           15.2           13.5      0.3393
+
+By agent (median change in mean CCN and in mean function length):
+               n  median_d_mean_ccn  median_d_fn_nloc  median_d_nloc  pct_ccn_decreased
+agent                                                                                  
+Claude_Code   35             -0.009            -0.216            0.0               54.3
+Copilot       28              0.000             0.000            0.5               42.9
+Cursor        52              0.000             0.000           16.0               44.2
+Devin         49              0.000             0.000            8.0               24.5
+Google_Jules  36              0.000            -0.074           -0.5               41.7
+OpenAI_Codex  30             -0.010             0.000           17.0               53.3
+
+PRs with detected refactoring vs. without (Mann-Whitney, Cliff's delta):
+  with refactoring: 166 PRs | without: 64 PRs
+                        metric  median_with  median_without  p_value  cliffs_delta  magnitude
+            change in mean CCN        0.000             0.0   0.1992        -0.111 negligible
+change in mean function length       -0.001             0.0   0.5503        -0.052 negligible
+                change in NLOC        8.000             0.0   0.0133         0.211      small

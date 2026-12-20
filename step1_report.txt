@@ -1,0 +1,83 @@
+PR table rows: 361296 | repository table rows: 25402
+
+agent values:
+agent
+Claude_Code     172597
+Copilot          98384
+OpenAI_Codex     62731
+Cursor           12908
+Devin            11219
+Google_Jules      3457
+
+state values:
+state
+closed    332406
+open       28890
+
+PRs per year of creation:
+year
+2024        72
+2025    150741
+2026    210483
+
+PRs with no matching repository row: 0
+
+repository language of PRs (top 12):
+repo_language
+TypeScript    102198
+Python         63712
+Go             38834
+Rust           27410
+C#             20243
+Scheme         13466
+JavaScript     12566
+Java           10853
+C++            10784
+HTML            6788
+PHP             5908
+C               4529
+
+--- ALL PRs: 361296 PRs ---
+outcome        total  merged  closed_unmerged   open  merge_rate_among_closed
+agent                                                                        
+Claude_Code   172597  123837            33250  15510                    0.788
+Copilot        98384   59614            31114   7656                    0.657
+Cursor         12908    7475             4210   1223                    0.640
+Devin          11219    6592             4058    569                    0.619
+Google_Jules    3457    2074             1162    221                    0.641
+OpenAI_Codex   62731   47185            11835   3711                    0.799
+
+--- PRs mentioning 'refactor' (title or body): 29853 PRs ---
+outcome       total  merged  closed_unmerged  open  merge_rate_among_closed
+agent                                                                      
+Claude_Code   14610   11668             2155   787                    0.844
+Copilot        7893    5103             2308   482                    0.689
+Cursor         1393     820              442   131                    0.650
+Devin           946     562              352    32                    0.615
+Google_Jules    501     302              166    33                    0.645
+OpenAI_Codex   4510    2869             1317   324                    0.685
+
+--- broad-only keywords (not 'refactor'): 55522 PRs ---
+outcome       total  merged  closed_unmerged  open  merge_rate_among_closed
+agent                                                                      
+Claude_Code   29275   20967             5642  2666                    0.788
+Copilot       18032   11337             5183  1512                    0.686
+Cursor         1132     691              353    88                    0.662
+Devin          2000    1171              687   142                    0.630
+Google_Jules    195     121               53    21                    0.695
+OpenAI_Codex   4888    3497             1006   385                    0.777
+
+strict candidates by repo language (top 10):
+repo_language
+TypeScript    10883
+Python         4348
+Go             3798
+Rust           2683
+C#             1562
+Java            898
+JavaScript      873
+C++             817
+PHP             440
+Ruby            379
+
+Saved 85375 candidate PRs to step1_candidates.csv

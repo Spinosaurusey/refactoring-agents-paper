@@ -1,0 +1,177 @@
+======================================================================
+Run date: 2026-12-05 18:13
+Python 3.14.7 | numpy 2.5.4 | pandas 3.1.1 | scipy 1.18.1
+  step1_candidates: 85375 rows
+  step2_sample: 1783 rows
+  step4_rm_prs: 287 rows
+  step4_rm_commits: 1174 rows
+  step5_refactorings: 6334 rows
+  step6_human_prs (deduplicated): 661 rows
+  step7_agent_pr_details (deduplicated): 499 rows
+
+======================================================================
+RQ1 - which refactorings do agents perform?
+======================================================================
+PRs in the detection sample: 287 | all commits analysed successfully: 263 (91.6%)
+
+PR-level summary per agent:
+       agent  prs_analysed  prs_with_refactoring  pct_with_refactoring  median_refactorings_per_pr  mean_refactorings_per_pr  max_refactorings_in_one_pr
+ Claude_Code            31                    23                  74.2                         8.0                      24.3                         279
+     Copilot            40                    24                  60.0                         3.5                      10.6                          78
+      Cursor            59                    45                  76.3                         6.0                      22.5                         156
+       Devin            57                    31                  54.4                         1.0                      42.6                        1142
+Google_Jules            44                    25                  56.8                         2.0                      10.6                          69
+OpenAI_Codex            32                    20                  62.5                         2.5                      18.8                         375
+
+By repository language:
+  language  prs_analysed  pct_with_refactoring  total_refactorings  median_per_pr
+      Java            13                  53.8                 103            2.0
+JavaScript            26                  46.2                 200            0.0
+    Python            87                  71.3                1392            3.0
+TypeScript           137                  63.5                4310            4.0
+
+Concentration: the 5 PRs with most refactorings hold 43.4% of all 6005 detected refactorings.
+        id        agent lang_group  n_refs
+3700358069        Devin TypeScript    1142
+3057663648        Devin     Python     426
+2825991690        Devin TypeScript     387
+4157895820 OpenAI_Codex TypeScript     375
+4071455743  Claude_Code TypeScript     279
+
+Top 15 refactoring types by number of PRs containing them (PR level):
+                         type  prs_containing  pct_of_analysed_prs  total_occurrences
+             Extract Variable              63                 24.0                213
+              Rename Variable              62                 23.6                243
+                Add Parameter              54                 20.5                318
+           Change Return Type              48                 18.3                115
+         Change Variable Type              39                 14.8                171
+                Rename Method              39                 14.8                256
+      Extract And Move Method              38                 14.4                170
+             Rename Parameter              37                 14.1                315
+                  Move Method              36                 13.7                378
+Change Method Access Modifier              35                 13.3                213
+             Remove Parameter              34                 12.9                223
+        Change Parameter Type              34                 12.9                395
+                   Move Class              32                 12.2                152
+               Extract Method              32                 12.2                130
+              Inline Variable              31                 11.8                 68
+
+Top 10 types: % of each agent's analysed PRs that contain the type:
+agent                          Claude_Code  Copilot  Cursor  Devin  Google_Jules  OpenAI_Codex
+type                                                                                          
+Extract Variable                      25.8     10.0    39.0   21.1          20.5          21.9
+Rename Variable                       22.6     17.5    40.7   19.3          18.2          15.6
+Add Parameter                         25.8      7.5    30.5   12.3          20.5          28.1
+Change Return Type                    29.0     17.5    18.6   17.5          13.6          15.6
+Change Variable Type                  19.4      7.5    25.4    8.8           9.1          18.8
+Rename Method                         32.3     17.5    11.9   10.5           6.8          18.8
+Extract And Move Method               12.9      5.0    23.7    5.3          20.5          18.8
+Rename Parameter                      19.4     10.0    20.3   14.0           4.5          15.6
+Move Method                           16.1     15.0    20.3    7.0          15.9           6.2
+Change Method Access Modifier         16.1     10.0    16.9   12.3          15.9           6.2
+
+Broad categories (PRs containing at least one):
+category
+signature_or_type    46.0
+extract              38.0
+rename               36.9
+move                 29.7
+other                21.3
+inline               12.5
+
+======================================================================
+RQ2 - acceptance rate: agents, and agents vs. humans
+======================================================================
+(a) All closed agent PRs with 'refactor' in the title: 12619 PRs, 2824 repositories
+       agent  n_closed  merged  merge_rate  ci95_low  ci95_high
+ Claude_Code      7041    6167       0.876     0.868      0.883
+     Copilot      2695    1813       0.673     0.655      0.690
+      Cursor       250     170       0.680     0.620      0.735
+       Devin       422     271       0.642     0.595      0.686
+Google_Jules       253     174       0.688     0.628      0.742
+OpenAI_Codex      1958    1542       0.788     0.769      0.805
+  all agents together: 10137/12619 = 0.803 (95% CI 0.796-0.810)
+
+(b) Comparison set (same repositories): agent PRs 484, human PRs (not flagged as AI) 478
+       group  n_closed  merged  merge_rate  ci95_low  ci95_high
+ Claude_Code        79      73       0.924     0.844      0.965
+     Copilot        82      49       0.598     0.489      0.697
+      Cursor        93      60       0.645     0.544      0.735
+       Devin        82      42       0.512     0.406      0.617
+Google_Jules        45      33       0.733     0.590      0.840
+       Human       478     404       0.845     0.810      0.875
+OpenAI_Codex       103      82       0.796     0.708      0.863
+
+All agents vs humans (unadjusted): OR = 0.43 (agent vs human), Fisher p = 0.0000
+
+Each agent vs humans (Holm-adjusted p-values):
+       agent   n  odds_ratio_vs_human  fisher_p  p_holm
+ Claude_Code  79                 2.23    0.0817  0.1792
+     Copilot  82                 0.27    0.0000  0.0000
+      Cursor  93                 0.33    0.0000  0.0001
+       Devin  82                 0.19    0.0000  0.0000
+Google_Jules  45                 0.50    0.0597  0.1792
+OpenAI_Codex 103                 0.72    0.2401  0.2401
+
+Repository-matched (Mantel-Haenszel): 136 repositories contain both agent and human PRs; OR_MH = 0.29, chi2 = 38.50, p = 0.0000
+
+(c) PR characteristics, agents vs humans (median, Mann-Whitney p, Cliff's delta):
+                           variable  median_agent  median_human  p_value  cliffs_delta  magnitude
+lines changed (additions+deletions)         307.0         365.0   0.3250        -0.037 negligible
+                      files changed           6.0           8.0   0.0103        -0.095 negligible
+                            commits           2.0           2.0   0.4555         0.027 negligible
+
+======================================================================
+RQ3 - factors associated with acceptance (logistic regression,
+      standard errors clustered by repository; odds ratios > 1 = more often merged)
+======================================================================
+Note: associations, not causal effects. Review comments are not used as predictors
+because they happen after submission and may be a consequence of the outcome.
+
+Model 1: agent PRs vs human PRs
+  rows: 962 | merged: 743 | not merged: 219 | repositories: 213
+                 term  odds_ratio  ci95_low  ci95_high  p_value
+          (intercept)      12.151     4.088     36.112   0.0000
+             is_agent       0.405     0.278      0.589   0.0000
+             log_size       0.896     0.763      1.053   0.1825
+            log_files       1.238     0.964      1.589   0.0947
+          log_commits       1.211     0.893      1.641   0.2182
+            log_stars       0.856     0.776      0.944   0.0019
+      lang_group=Java       1.608     0.262      9.867   0.6081
+lang_group=JavaScript       2.110     0.806      5.526   0.1285
+lang_group=TypeScript       1.496     0.968      2.311   0.0698
+
+Model 2: agent PRs only, agent as predictor (reference = OpenAI_Codex)
+  rows: 484 | merged: 339 | not merged: 145 | repositories: 213
+                 term  odds_ratio  ci95_low  ci95_high  p_value
+          (intercept)       9.898     1.963     49.915   0.0055
+             log_size       0.836     0.688      1.015   0.0702
+            log_files       1.085     0.808      1.457   0.5867
+          log_commits       2.278     1.512      3.431   0.0001
+            log_stars       0.833     0.726      0.955   0.0089
+    agent=Claude_Code       3.094     1.099      8.707   0.0324
+        agent=Copilot       0.212     0.084      0.533   0.0010
+         agent=Cursor       0.364     0.162      0.819   0.0145
+          agent=Devin       0.213     0.086      0.525   0.0008
+   agent=Google_Jules       0.627     0.234      1.681   0.3534
+      lang_group=Java       4.611     0.729     29.163   0.1043
+lang_group=JavaScript       1.465     0.554      3.875   0.4412
+lang_group=TypeScript       1.670     0.883      3.159   0.1148
+
+Model 3: PRs analysed with RefactoringMiner, refactoring categories as predictors
+  rows: 263 | merged: 179 | not merged: 84 | repositories: 200
+  WARNING: only 84 events in the smaller class for 10 predictors (rule of thumb: 10 per predictor) -> interpret with great caution
+                    term  odds_ratio  ci95_low  ci95_high  p_value
+             (intercept)       2.380     0.701      8.082   0.1645
+                log_size       1.023     0.822      1.274   0.8361
+               log_files       0.885     0.639      1.225   0.4618
+              log_n_refs       1.246     0.808      1.922   0.3203
+             has_extract       0.829     0.397      1.731   0.6178
+                has_move       0.906     0.369      2.229   0.8306
+              has_rename       0.570     0.246      1.325   0.1916
+   has_signature_or_type       1.890     0.812      4.399   0.1397
+ agent_group=Claude_Code       3.239     0.769     13.650   0.1092
+     agent_group=Copilot       0.637     0.214      1.896   0.4181
+agent_group=Other_agents       0.610     0.247      1.509   0.2849
+
+Done.

@@ -1,0 +1,4 @@
+variable,median_agent,median_human,p_value,cliffs_delta,magnitude
+lines changed (additions+deletions),307.0,365.0,0.325,-0.037,negligible
+files changed,6.0,8.0,0.0103,-0.095,negligible
+commits,2.0,2.0,0.4555,0.027,negligible

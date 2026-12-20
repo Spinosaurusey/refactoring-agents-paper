@@ -1,0 +1,7 @@
+agent,n,odds_ratio_vs_human,fisher_p,p_holm
+Claude_Code,79,2.23,0.0817,0.1792
+Copilot,82,0.27,0.0,0.0
+Cursor,93,0.33,0.0,0.0001
+Devin,82,0.19,0.0,0.0
+Google_Jules,45,0.5,0.0597,0.1792
+OpenAI_Codex,103,0.72,0.2401,0.2401

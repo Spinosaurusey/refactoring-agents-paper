@@ -1,0 +1,25 @@
+sample PRs: 1783
+dropped (0 commits): 11
+dropped (more than 20 commits): 74
+
+--- selected for RefactoringMiner ---
+PRs: 287 | repos: 218 | commits: 1174
+
+by agent / outcome:
+outcome       closed_unmerged  merged
+agent                                
+Claude_Code                 3      37
+Copilot                    14      26
+Cursor                     22      38
+Devin                      26      34
+Google_Jules               13      34
+OpenAI_Codex                9      31
+
+by language:
+repo_language
+TypeScript    158
+Python         90
+JavaScript     26
+Java           13
+
+Saved step4_rm_prs.csv and step4_rm_commits.csv

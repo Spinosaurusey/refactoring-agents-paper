@@ -1,0 +1,10 @@
+term,odds_ratio,ci95_low,ci95_high,p_value
+(intercept),12.151,4.088,36.112,0.0
+is_agent,0.405,0.278,0.589,0.0
+log_size,0.896,0.763,1.053,0.1825
+log_files,1.238,0.964,1.589,0.0947
+log_commits,1.211,0.893,1.641,0.2182
+log_stars,0.856,0.776,0.944,0.0019
+lang_group=Java,1.608,0.262,9.867,0.6081
+lang_group=JavaScript,2.11,0.806,5.526,0.1285
+lang_group=TypeScript,1.496,0.968,2.311,0.0698

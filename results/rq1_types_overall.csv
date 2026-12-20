@@ -1,0 +1,73 @@
+type,prs_containing,pct_of_analysed_prs,total_occurrences
+Extract Variable,63,24.0,213
+Rename Variable,62,23.6,243
+Add Parameter,54,20.5,318
+Change Return Type,48,18.3,115
+Change Variable Type,39,14.8,171
+Rename Method,39,14.8,256
+Extract And Move Method,38,14.4,170
+Rename Parameter,37,14.1,315
+Move Method,36,13.7,378
+Change Method Access Modifier,35,13.3,213
+Remove Parameter,34,12.9,223
+Change Parameter Type,34,12.9,395
+Move Class,32,12.2,152
+Extract Method,32,12.2,130
+Inline Variable,31,11.8,68
+Change Attribute Type,30,11.4,169
+Move Attribute,25,9.5,210
+Extract Class,23,8.7,51
+Parameterize Variable,21,8.0,45
+Move And Rename Method,21,8.0,57
+Move Source Folder,19,7.2,101
+Rename Attribute,17,6.5,35
+Localize Parameter,16,6.1,36
+Change Class Access Modifier,15,5.7,43
+Move Code,14,5.3,47
+Move And Rename Class,13,4.9,30
+Invert Condition,11,4.2,24
+Replace Conditional With Ternary,10,3.8,15
+Rename Class,10,3.8,17
+Split Class,9,3.4,12
+Move And Inline Method,9,3.4,46
+Replace Attribute With Variable,8,3.0,18
+Replace Anonymous With Lambda,8,3.0,329
+Remove Method Annotation,7,2.7,24
+Split Conditional,7,2.7,10
+Merge Conditional,7,2.7,12
+Extract Attribute,6,2.3,11
+Inline Method,6,2.3,8
+Add Method Annotation,6,2.3,17
+Change Type Declaration Kind,5,1.9,959
+Encapsulate Attribute,5,1.9,6
+Replace Variable With Attribute,4,1.5,8
+Merge Variable,3,1.1,3
+Remove Method Modifier,3,1.1,12
+Change Attribute Access Modifier,3,1.1,19
+Add Class Annotation,2,0.8,15
+Reorder Parameter,2,0.8,3
+Replace Loop With Pipeline,2,0.8,3
+Parameterize Attribute,2,0.8,3
+Inline Attribute,2,0.8,5
+Modify Class Annotation,2,0.8,9
+Move And Rename Attribute,2,0.8,2
+Pull Up Attribute,2,0.8,187
+Add Method Modifier,1,0.4,3
+Add Attribute Modifier,1,0.4,6
+Add Attribute Annotation,1,0.4,3
+Add Parameter Annotation,1,0.4,4
+Modify Method Annotation,1,0.4,1
+Merge Class,1,0.4,1
+Extract Superclass,1,0.4,1
+Extract Interface,1,0.4,2
+Merge Attribute,1,0.4,1
+Move Package,1,0.4,1
+Remove Attribute Annotation,1,0.4,2
+Remove Class Modifier,1,0.4,1
+Remove Class Annotation,1,0.4,5
+Replace Conditional With Assumption,1,0.4,3
+Replace Anonymous With Class,1,0.4,4
+Replace Pipeline With Loop,1,0.4,3
+Split Method,1,0.4,1
+Split Package,1,0.4,1
+Try With Resources,1,0.4,1

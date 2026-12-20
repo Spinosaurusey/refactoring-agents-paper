@@ -1,0 +1,26 @@
+rows: 499
+status
+ok      484
+gone     15
+
+ok rows by agent:
+agent
+OpenAI_Codex    103
+Cursor           93
+Copilot          82
+Devin            82
+Claude_Code      79
+Google_Jules     45
+
+rows where GitHub's merged flag disagrees with the AIDev outcome: 0
+
+size (ok rows):
+       additions  deletions  changed_files  commits
+count      484.0      484.0          484.0    484.0
+mean      1474.8      832.7           29.7      5.1
+std       7639.6     3691.1          164.9     10.5
+min          0.0        0.0            0.0      1.0
+25%         38.0       22.0            3.0      1.0
+50%        168.0      102.0            6.0      2.0
+75%        639.2      366.2           16.0      5.0
+max     112987.0    54350.0         3339.0    156.0

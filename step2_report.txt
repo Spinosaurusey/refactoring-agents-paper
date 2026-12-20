@@ -1,0 +1,75 @@
+--- agent values in all_pull_request (is there a human baseline?) ---
+agent
+OpenAI_Codex    3844602
+Copilot         1581924
+Claude_Code     1567100
+Cursor           317453
+Google_Jules     296411
+Devin             77791
+candidate rows read: 85375
+with 'refactor' in title: 13135
+
+--- title-based refactor PRs by agent / outcome ---
+outcome       closed_unmerged  merged  open
+agent                                      
+Claude_Code               874    6167   259
+Copilot                   882    1813   146
+Cursor                     80     170    24
+Devin                     151     271     7
+Google_Jules               79     174    19
+OpenAI_Codex              416    1542    61
+
+closed title-refactor PRs: 12619 | distinct repos: 2824
+
+--- repository concentration (closed title-refactor PRs) ---
+top 10 repos by number of PRs:
+full_name
+vm0-ai/vm0                    819
+github/gh-aw                  380
+bytebase/bytebase             302
+epam/ketcher                  257
+nexi-lab/nexus                252
+mochilang/mochi               173
+fastrepl/char                 117
+liam-hq/liam                  105
+dyoshikawa/rulesync            94
+thomhurst/ModularPipelines     92
+share of PRs in the top 10 repos: 0.205
+share of PRs in the top 1% of repos: 0.292
+
+--- by repo language (closed title-refactor PRs, top 12) ---
+repo_language
+TypeScript    4545
+Python        1823
+Go            1572
+Rust          1317
+C#             556
+JavaScript     389
+C++            358
+Java           273
+PHP            211
+Scheme         174
+C              163
+HTML           149
+
+pool in languages ['Python', 'TypeScript', 'JavaScript', 'Java']: 7030 PRs, 1540 repos
+
+--- sample (cap 5/repo, 500/agent, seed 42) ---
+size: 1783 | repos: 1058
+outcome       closed_unmerged  merged
+agent                                
+Claude_Code                77     423
+Copilot                   204     296
+Cursor                     44      93
+Devin                      50      49
+Google_Jules               13      34
+OpenAI_Codex              123     377
+
+sample by language:
+repo_language
+TypeScript    963
+Python        566
+JavaScript    161
+Java           93
+
+Saved step2_sample.csv

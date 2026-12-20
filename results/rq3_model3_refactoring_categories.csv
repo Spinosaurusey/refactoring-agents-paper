@@ -1,0 +1,12 @@
+term,odds_ratio,ci95_low,ci95_high,p_value
+(intercept),2.38,0.701,8.082,0.1645
+log_size,1.023,0.822,1.274,0.8361
+log_files,0.885,0.639,1.225,0.4618
+log_n_refs,1.246,0.808,1.922,0.3203
+has_extract,0.829,0.397,1.731,0.6178
+has_move,0.906,0.369,2.229,0.8306
+has_rename,0.57,0.246,1.325,0.1916
+has_signature_or_type,1.89,0.812,4.399,0.1397
+agent_group=Claude_Code,3.239,0.769,13.65,0.1092
+agent_group=Copilot,0.637,0.214,1.896,0.4181
+agent_group=Other_agents,0.61,0.247,1.509,0.2849

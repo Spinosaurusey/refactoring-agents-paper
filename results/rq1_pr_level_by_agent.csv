@@ -1,0 +1,7 @@
+agent,prs_analysed,prs_with_refactoring,pct_with_refactoring,median_refactorings_per_pr,mean_refactorings_per_pr,max_refactorings_in_one_pr
+Claude_Code,31,23,74.2,8.0,24.3,279
+Copilot,40,24,60.0,3.5,10.6,78
+Cursor,59,45,76.3,6.0,22.5,156
+Devin,57,31,54.4,1.0,42.6,1142
+Google_Jules,44,25,56.8,2.0,10.6,69
+OpenAI_Codex,32,20,62.5,2.5,18.8,375

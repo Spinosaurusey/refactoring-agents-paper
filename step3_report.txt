@@ -1,0 +1,32 @@
+sample PRs: 1783 | repos: 1058
+commit rows kept: 10068
+PRs with 0 commits in the table: 11
+
+commits per PR (describe):
+count    1783.00
+mean        5.65
+std        14.48
+min         0.00
+25%         1.00
+50%         2.00
+75%         5.00
+max       250.00
+
+PRs with more than 20 commits: 74
+PRs with more than 50 commits: 16
+
+commits per agent (sum / median per PR):
+              count   sum  median
+agent                            
+Claude_Code     500  3701     2.0
+Copilot         500  2789     3.0
+Cursor          137   891     3.0
+Devin            99   540     3.0
+Google_Jules     47   115     1.0
+OpenAI_Codex    500  2032     1.0
+
+workload estimate:
+  repos to clone: 1058
+  commits to analyse: 10068
+
+Saved 10068 rows to step3_commits.csv

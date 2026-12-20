@@ -1,0 +1,7 @@
+agent,n_closed,merged,merge_rate,ci95_low,ci95_high
+Claude_Code,7041,6167,0.876,0.868,0.883
+Copilot,2695,1813,0.673,0.655,0.69
+Cursor,250,170,0.68,0.62,0.735
+Devin,422,271,0.642,0.595,0.686
+Google_Jules,253,174,0.688,0.628,0.742
+OpenAI_Codex,1958,1542,0.788,0.769,0.805

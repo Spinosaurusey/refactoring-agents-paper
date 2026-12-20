@@ -1,0 +1,261 @@
+== Parquet files in the repo (size, rows) ==
+all_pull_request.parquet: 6730.3 MB, 7685281 rows
+all_repository.parquet: 58.5 MB, 957209 rows
+all_user.parquet: 13.6 MB, 399962 rows
+issue.parquet: 75.0 MB, 72664 rows
+pr_comments.parquet: 690.5 MB, 676098 rows
+pr_commit_details.parquet: 12449.6 MB, 12116310 rows
+pr_commits.parquet: 341.1 MB, 1718829 rows
+pr_review_comments.parquet: 326.3 MB, 291248 rows
+pr_reviews.parquet: 212.3 MB, 541831 rows
+pr_timeline.parquet: 1100.5 MB, 6515552 rows
+pull_request.parquet: 362.1 MB, 361296 rows
+related_issue.parquet: 1.3 MB, 100050 rows
+repository.parquet: 1.5 MB, 25402 rows
+
+======================================================================
+TABLE: all_pull_request.parquet  (6730.3 MB, 7685281 rows)
+columns:
+  id: int64
+  number: int64
+  title: string
+  body: string
+  agent: string
+  user_id: int64
+  user: string
+  state: string
+  created_at: string
+  closed_at: string
+  merged_at: string
+  repo_id: double
+  repo_url: string
+  html_url: string
+(too big, skipped value counts and example row)
+
+======================================================================
+TABLE: all_repository.parquet  (58.5 MB, 957209 rows)
+columns:
+  id: int64
+  url: string
+  license: string
+  full_name: string
+  is_forked: bool
+  language: string
+  forks: double
+  stars: double
+
+value counts for 'language':
+language
+TypeScript          186446
+Python              181579
+NaN                 126580
+JavaScript          112767
+HTML                 78250
+Java                 27677
+C#                   24638
+Go                   24098
+Rust                 19534
+C++                  18377
+PHP                  17459
+Shell                16460
+Jupyter Notebook     15593
+CSS                  11960
+C                    10252
+
+first row (truncated):
+  id: 325788175
+  url: https://api.github.com/repos/JAYPALBAGHEL/newyear.git.io
+  license: nan
+  full_name: JAYPALBAGHEL/newyear.git.io
+  is_forked: False
+  language: nan
+  forks: 0.0
+  stars: 0.0
+
+======================================================================
+TABLE: all_user.parquet  (13.6 MB, 399962 rows)
+columns:
+  id: double
+  login: string
+  followers: double
+  following: double
+  created_at: string
+
+first row (truncated):
+  id: 238120892.0
+  login: vilelaassessoriasc-hue
+  followers: 0.0
+  following: 0.0
+  created_at: 2025-10-15T01:04:18Z
+
+======================================================================
+TABLE: issue.parquet  (75.0 MB, 72664 rows)
+columns:
+  id: int64
+  number: int64
+  title: string
+  body: string
+  user: string
+  state: string
+  created_at: string
+  closed_at: string
+  html_url: string
+(too big, skipped value counts and example row)
+
+======================================================================
+TABLE: pr_comments.parquet  (690.5 MB, 676098 rows)
+columns:
+  id: int64
+  pr_id: int64
+  user: string
+  user_id: int64
+  user_type: string
+  created_at: string
+  body: string
+(too big, skipped value counts and example row)
+
+======================================================================
+TABLE: pr_commit_details.parquet  (12449.6 MB, 12116310 rows)
+columns:
+  sha: string
+  pr_id: int64
+  author: string
+  committer: string
+  message: string
+  commit_stats_total: int64
+  commit_stats_additions: int64
+  commit_stats_deletions: int64
+  filename: string
+  status: string
+  additions: double
+  deletions: double
+  changes: double
+  patch: string
+(too big, skipped value counts and example row)
+
+======================================================================
+TABLE: pr_commits.parquet  (341.1 MB, 1718829 rows)
+columns:
+  sha: string
+  pr_id: int64
+  author: string
+  committer: string
+  message: string
+(too big, skipped value counts and example row)
+
+======================================================================
+TABLE: pr_review_comments.parquet  (326.3 MB, 291248 rows)
+columns:
+  id: int64
+  pull_request_review_id: int64
+  user: string
+  user_type: string
+  diff_hunk: string
+  path: string
+  position: int64
+  original_position: int64
+  commit_id: string
+  original_commit_id: string
+  body: string
+  pull_request_url: string
+  created_at: string
+  updated_at: string
+  in_reply_to_id: double
+(too big, skipped value counts and example row)
+
+======================================================================
+TABLE: pr_reviews.parquet  (212.3 MB, 541831 rows)
+columns:
+  id: int64
+  pr_id: int64
+  pull_request_review_id: int64
+  user: string
+  user_type: string
+  state: string
+  submitted_at: string
+  body: string
+(too big, skipped value counts and example row)
+
+======================================================================
+TABLE: pr_timeline.parquet  (1100.5 MB, 6515552 rows)
+columns:
+  pr_id: int64
+  event: string
+  commit_id: string
+  created_at: string
+  actor: string
+  assignee: string
+  label: string
+  message: string
+(too big, skipped value counts and example row)
+
+======================================================================
+TABLE: pull_request.parquet  (362.1 MB, 361296 rows)
+columns:
+  id: int64
+  number: int64
+  title: string
+  body: string
+  agent: string
+  user_id: int64
+  user: string
+  state: string
+  created_at: string
+  closed_at: string
+  merged_at: string
+  repo_id: int64
+  repo_url: string
+  html_url: string
+(too big, skipped value counts and example row)
+
+======================================================================
+TABLE: related_issue.parquet  (1.3 MB, 100050 rows)
+columns:
+  pr_id: int64
+  issue_id: int64
+  source: string
+
+first row (truncated):
+  pr_id: 4125636513
+  issue_id: 3700748565
+  source: body
+
+======================================================================
+TABLE: repository.parquet  (1.5 MB, 25402 rows)
+columns:
+  id: int64
+  url: string
+  license: string
+  full_name: string
+  is_forked: bool
+  language: string
+  forks: int64
+  stars: int64
+
+value counts for 'language':
+language
+TypeScript    4994
+Python        4941
+Go            2180
+JavaScript    1669
+Rust          1568
+C++           1096
+C#            1093
+Java           909
+PHP            693
+NaN            653
+C              603
+Shell          543
+Swift          478
+Kotlin         450
+Ruby           411
+
+first row (truncated):
+  id: 922873328
+  url: https://api.github.com/repos/willmiao/ComfyUI-Lora-Manager
+  license: GPL-3.0
+  full_name: willmiao/ComfyUI-Lora-Manager
+  is_forked: False
+  language: Python
+  forks: 101
+  stars: 1065

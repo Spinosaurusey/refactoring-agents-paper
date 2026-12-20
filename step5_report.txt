@@ -1,0 +1,43 @@
+commit rows in this run's log: 1174
+
+status counts:
+status
+ok_cached       894
+ok              231
+fetch_failed     25
+rm_failed        14
+bad_json         10
+
+median seconds per newly processed commit: 3.9
+
+most common failure notes:
+note
+                                                                                                                                                                                                                894
+info: user cancelled the credential request.\nfatal: credential helper 'manager' told us to quit                                                                                                                 19
+RefactoringMiner timeout                                                                                                                                                                                         12
+JSONDecodeError('Expecting value: line 3 column 1 (char 15)')                                                                                                                                                    10
+fatal: unable to access 'https://github.com/chaibuilder/sdk.git/': Could not resolve host: github.com                                                                                                             3
+iptVisitor.java:144)\n\tat com.caoccao.javet.swc4j.ast.expr.Swc4jAstMemberExpr.visit(Swc4jAstMemberExpr.java:287)\n\tat gr.uom.java.xmi.decomposition.AbstractExpression.<init>(AbstractExpression.java:179)      2
+fatal: unable to access 'https://github.com/openclaw/openclaw.git/': schannel: failed to receive handshake, SSL/TLS connection failed                                                                             2
+fatal: unable to access 'https://github.com/ComposioHQ/agent-orchestrator.git/': Could not resolve host: github.com                                                                                               1
+
+refactorings detected so far (all JSON files): 6334
+PRs with at least one refactoring: 177
+
+top 15 refactoring types:
+type
+Change Type Declaration Kind     976
+Move Method                      442
+Change Parameter Type            405
+Replace Anonymous With Lambda    363
+Add Parameter                    326
+Rename Parameter                 324
+Rename Method                    285
+Rename Variable                  255
+Change Method Access Modifier    229
+Extract Variable                 228
+Remove Parameter                 227
+Move Attribute                   224
+Extract And Move Method          193
+Pull Up Attribute                187
+Change Variable Type             185
